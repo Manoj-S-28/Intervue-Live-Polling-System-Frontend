@@ -1,0 +1,58 @@
+/* full-screen overlay */
+.ph-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 15, 22, 0.5);
+  backdrop-filter: blur(2px);
+  display: grid;
+  place-items: center;
+  z-index: 60;
+}
+
+/* centered panel with its own scroll */
+.ph-panel {
+  width: min(980px, 92vw);
+  max-height: 86vh;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.16);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+}
+
+.ph-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.ph-close {
+  border: none;
+  background: #f3f4f6;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.ph-list {
+  overflow: auto;
+  padding: 16px 20px 20px;
+}
+
+.ph-item {
+  margin-bottom: 24px;
+}
+
+.ph-qtitle {
+  margin: 8px 0 8px;
+  font-weight: 700;
+}
+
+.ph-empty {
+  padding: 24px;
+  opacity: 0.7;
+}

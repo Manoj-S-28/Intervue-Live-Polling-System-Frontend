@@ -1,0 +1,150 @@
+/* ==== Palette (uses your global vars if present) ==== */
+:root{
+  --brand-400:#7765DA;
+  --brand-500:#5767D0;
+  --brand-600:#4F0DCE;
+
+  --neutral-50:#F7F7F7;
+  --neutral-100:#F2F2F2;
+  --neutral-200:#EAEAEA;
+  --neutral-300:#E0E0E0;
+  --neutral-600:#6E6E6E;
+  --neutral-900:#111;
+}
+
+/* Floating launcher stays the same as earlier */
+.fab{
+  position:fixed; right:24px; bottom:24px;
+  width:60px; height:60px; border-radius:999px;
+  background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+  color:#fff; border:none; box-shadow:0 10px 28px rgba(0,0,0,.18);
+  font-size:24px; display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+}
+
+/* ===== Dock shell ===== */
+.dock{
+  position:fixed; right:24px; bottom:96px;
+  width:360px; height:480px;
+  background:#fff; color:var(--neutral-900);
+  border:1px solid #E6E6E6; border-radius:16px;
+  box-shadow:0 16px 40px rgba(0,0,0,.14);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+/* Dock sizing stays tall and stable */
+.dock{ width:360px; height:480px; }
+
+
+
+/* header + tabs */
+.dockHead{
+  height:56px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 12px; background: #fafafa; border-bottom:1px solid #eee;
+}
+.tabs{ display:flex; gap:8px; }
+.tab{
+  border:none; background:transparent; padding:8px 12px; border-radius:10px;
+  font-weight:700; cursor:pointer;
+}
+.tab.is-active{
+  color:var(--brand-600);
+  background:rgba(79,13,206,.08);
+  position:relative;
+}
+.tab.is-active::after{
+  content:""; position:absolute; left:12px; right:12px; bottom:-10px;
+  height:3px; border-radius:2px;
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-400));
+}
+
+.closeBtn{ border:none; background:transparent; font-size:22px; cursor:pointer; }
+
+/* body areas */
+/* .dockBody{ flex:1; display:flex; flex-direction:column; padding:12px; gap:10px; } */
+
+
+/* Keep the input row pinned (never shrinks) */
+.dockBody{ flex:1; display:flex; flex-direction:column; padding:12px; gap:10px; min-height:0; }
+.chatStream{ flex:1; overflow:auto; display:flex; flex-direction:column; gap:12px; padding-right:4px; }
+.chatInput{
+  flex-shrink: 0;                   /* <-- key fix */
+  display:flex; gap:8px; align-items:center;
+  padding-top:8px; border-top:1px solid #eee; background:#fff;
+}
+
+/* compact input; never grows vertically */
+.chatField{
+  flex:1; height:40px; min-height:40px; max-height:40px; 
+  padding:8px 12px; border-radius:12px; border:1px solid #e6e6e6;
+  outline:none; overflow:hidden;
+}
+
+
+/* ===== Chat stream ===== */
+/* .chatStream{
+  flex:1; overflow:auto; display:flex; flex-direction:column; gap:12px;
+  padding-right:4px;
+} */
+
+.msg{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+.msg.mine{ align-items:flex-end; }
+
+.msgFrom{
+  font-weight:800; font-size:13px; color:#3c3c3c;
+}
+.msg.mine .msgFrom{
+  /* gradient label for me (like Figma heading color) */
+  background: linear-gradient(90deg, var(--brand-600), var(--brand-400));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+.bubble{
+  max-width:82%;
+  padding:10px 14px; border-radius:14px;
+  background:#2b2b2b; color:#fff; /* dark bubble for others */
+}
+.msg.mine .bubble{
+  background: linear-gradient(135deg, var(--brand-500), var(--brand-400));
+}
+
+/* input row */
+.chatInput{
+  display:flex; gap:8px; align-items:center; padding-top:2px;
+}
+.chatField{
+  flex:1; height:40px; padding:8px 12px; border-radius:12px;
+  border:1px solid #e6e6e6; outline:none;
+}
+.chatField:focus{ border-color:#d3ccff; box-shadow:0 0 0 3px rgba(79,13,206,.08); }
+
+.btn-send{
+  height:40px; padding:0 16px; border:none; border-radius:999px; cursor:pointer;
+  color:#fff; font-weight:700;
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-400));
+}
+
+/* ===== Participants ===== */
+.rosterTable{
+  width:100%; border-collapse:collapse; table-layout:fixed;
+  font-size:14px;
+}
+.rosterTable thead tr{
+  background:#fafafa; border-bottom:1px solid #eee;
+}
+.thName, .thAction{ text-align:left; padding:10px 8px; color:#666; font-weight:400; }
+.rosterTable td{ padding:10px 8px; border-bottom:1px solid #f3f3f3; }
+
+.nameCell{ font-weight:600; }
+.meRow .nameCell,
+.mePill{
+  font-weight:800;
+  background: linear-gradient(90deg, var(--brand-600), var(--brand-400));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.mePill{ display:inline-block; }
+
+.kickBtn{
+  border:1px solid #e6e6e6; background:#fff; border-radius:10px; padding:6px 10px;
+  cursor:pointer; font-weight:600; color:#5767D0
+}
+.kickBtn:hover{ background:#f6f6f6; color: red; }

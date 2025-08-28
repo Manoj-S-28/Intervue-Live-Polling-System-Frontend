@@ -1,0 +1,7 @@
+/* src/components/Shell.css */
+.shell {
+  min-height: 100dvh;
+  background: var(--surface); /* white homepage */
+  display: flex;
+  flex-direction: column;
+}

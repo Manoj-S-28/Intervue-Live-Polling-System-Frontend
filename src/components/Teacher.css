@@ -1,0 +1,90 @@
+/* ===== Teacher: New Question form layout (Figma-aligned) ===== */
+.qWrap { max-width: 980px; margin: 0 auto; }
+
+.hero { font-size: 40px; font-weight: 600; margin: 10px 0 4px; }
+.hero strong { font-weight: 800; }
+.heroSub { max-width: 640px; margin: 0 0 24px; }
+
+.qRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 16px;
+  margin: 20px 0 8px;
+}
+.qLabel { font-weight: 700; font-size: 16px; color: var(--text); }
+.timeBox select {
+  appearance: none;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--neutral-60);
+  background: #fff;
+  font-weight: 600;
+  min-width: 180px;
+}
+
+.qTextarea {
+  width: 100%;
+  min-height: 140px;
+  border-radius: 14px;
+  border: 1px solid var(--neutral-60);
+  background: var(--neutral-50);
+  padding: 14px 16px;
+  resize: vertical;
+  font: inherit;
+}
+.charCount { text-align: right; color: var(--muted); margin: 6px 2px 20px; }
+
+.qGrid {
+  display: grid;
+  grid-template-columns: 1fr 320px; /* left inputs / right yes-no */
+  column-gap: 28px;
+  row-gap: 12px;
+  align-items: start;
+  margin-top: 8px;
+  grid-auto-rows: min-content;
+}
+.optList { display: grid; gap: 12px; }
+.optRow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.chip {
+  width: 32px; height: 32px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center;
+  background: #f5f2ff; color: var(--brand-600);
+  border: 1px solid #e6dfff; font-weight: 700;
+}
+.optRow input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--neutral-60);
+  background: #fff;
+}
+
+.addLink {
+  margin-top: 10px; background: transparent; border: none; color: var(--brand-600);
+  font-weight: 700; cursor: pointer; padding: 8px 0;
+}
+.addLink:hover { text-decoration: underline; }
+
+.correctRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #eee;
+}
+.correctRow:last-child { border-bottom: none; }
+.mutedLabel { color: var(--muted); }
+.yn { display: inline-flex; gap: 6px; align-items: center; }
+
+/* small helpers reused by this screen */
+.pageTitle { font-size: 28px; font-weight: 700; margin: 8px 0 8px; }
+.pill { margin: 0 0 8px; }
+.footerAction { position: fixed; left: 0; right: 0; bottom: 24px; display:flex; justify-content:center; pointer-events:none; }
+
+.footerAction > * { pointer-events:auto; }
+

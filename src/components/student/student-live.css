@@ -1,0 +1,54 @@
+/* base layout (keep yours) */
+.slWrap{ max-width:820px; margin:0 auto; padding:12px; }
+.slTop{ margin:6px 0 12px; }
+.slQTitle{ display:flex; align-items:center; gap:12px; font-size:22px; }
+
+.slCard{ border:1px solid rgba(79,13,206,.25); border-radius:16px; background:#fff; overflow:hidden; }
+.slHead{ background:linear-gradient(180deg,#555,#474747); color:#fff; font-weight:800; padding:12px 16px; }
+.slBody{ padding:14px; display:flex; flex-direction:column; gap:12px; }
+.slFooter{ display:flex; justify-content:flex-end; padding:16px 0; }
+.slNote{ text-align:center; color:#333; font-weight:700; margin-top:12px; }
+
+/* ==== OPTION TILES ==== */
+
+/* UNSELECTED: white bg, dark text, grey badge */
+.slOption{
+  display:flex; align-items:center; gap:12px; width:100%;
+  padding:12px 14px; border-radius:12px; border:1px solid #E6E6E6;
+  background:#fff; cursor:pointer;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.slOption:hover{ border-color:#dbd4ff; box-shadow:0 0 0 3px rgba(79,13,206,.08); }
+
+.slText{ font-weight:700; color:#111; }
+
+/* badge (number) default */
+.slBadge{
+  width:32px; height:32px; border-radius:999px;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid #E3E3F4; background:#F4F4F8; color:#6F6F6F; font-weight:800;
+}
+
+/* SELECTED: keep white bg, but text is gradient and badge is gradient pill */
+.slOption.isSelected{
+  border-color:#b2aaff; box-shadow:0 0 0 3px rgba(79,13,206,.12);
+}
+
+/* gradient TEXT (palette) */
+.slOption.isSelected .slText{
+  background: linear-gradient(90deg, var(--brand-500,#5767D0), var(--brand-400,#7765DA));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* gradient BADGE with white number */
+.slOption.isSelected .slBadge{
+  border:none;
+  background: linear-gradient(90deg, var(--brand-500,#5767D0), var(--brand-400,#7765DA));
+  color:#fff;
+  box-shadow:0 6px 16px rgba(87,103,208,.18);
+}
+
+/* (optional) keyboard focus ring */
+.slOption:focus-visible{ outline:3px solid rgba(79,13,206,.35); outline-offset:2px; }

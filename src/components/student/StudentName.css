@@ -1,0 +1,18 @@
+/* src/components/StudentName.css */
+/* .container-center{ max-width: 640px; margin: 64px auto; } */
+/* .nameCard{ display:grid; gap:12px; }
+.nameCard label{ font-weight:600; }
+.nameCard input{ width:100%; }
+.ctaRow{ display:flex; justify-content:center; margin-top:6px; } */
+.entryWrap{ max-width:720px; margin:0 auto; padding:60px 24px; text-align:center; }
+.entryTitle{ font-size:42px; font-weight:600; margin:16px 0 8px; }
+.entryTitle strong{ font-weight:800; }
+.entrySub{ color:#6E6E6E; max-width:620px; margin:0 auto 28px; }
+
+.entryLabel{ display:block; text-align:left; max-width:520px; margin:0 auto 8px; font-weight:700; }
+.entryInput{
+  width:100%; max-width:520px; margin:0 auto; display:block;
+  padding:14px 16px; border-radius:12px; border:1px solid #E6E6E6; background:#F2F2F2;
+  font-size:16px;
+}
+.entryCta{ margin-top:28px; }
